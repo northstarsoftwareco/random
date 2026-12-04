@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AirmanTest Comfort</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="settings.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">STUDY DISPLAY</p>
+    <h1>AirmanTest Comfort</h1>
+  </header>
+  <main>
+    <fieldset id="controls" disabled>
+      <legend class="sr-only">Display settings</legend>
+      <label class="check"><input id="enabled" type="checkbox"> Comfort mode</label>
+      <label for="theme">Page palette</label>
+      <select id="theme">
+        <option value="sand">Warm sand</option>
+        <option value="slate">Soft slate</option>
+        <option value="dusk">Dark dusk</option>
+      </select>
+
+      <label for="textSize" class="range-label">Study text size <output id="textSizeValue" for="textSize"></output></label>
+      <input id="textSize" type="range" min="100" max="140" step="5">
+
+      <label for="figureBrightness" class="range-label">Image brightness <output id="figureBrightnessValue" for="figureBrightness"></output></label>
+      <input id="figureBrightness" type="range" min="60" max="100" step="5" aria-describedby="figure-tip">
+      <p id="figure-tip" class="note">Set to 100% for a figure that’s hard to read.</p>
+
+      <label class="check"><input id="reduceMotion" type="checkbox"> Reduce page animation</label>
+      <button id="reset" type="button">Restore defaults</button>
+    </fieldset>
+    <p id="status" role="status"></p>
+  </main>
+  <footer>Applies on airmantest.com. Settings stay in this browser.</footer>
+</body>
+</html>

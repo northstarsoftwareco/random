@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "AirmanTest Comfort",
+  "version": "1.4.1",
+  "description": "Adjust AirmanTest colors, study text, figure brightness, and motion.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "AirmanTest Comfort",
+    "default_icon": "icon.png",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.airmantest.com/*",
+        "https://airmantest.com/*"
+      ],
+      "css": [
+        "comfort.css"
+      ],
+      "js": [
+        "settings.js",
+        "page.js",
+        "figures.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

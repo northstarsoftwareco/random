@@ -1,0 +1,245 @@
+/* Keep every override behind the same switch so turning it off restores the page. */
+.airman-expand-figure { display: none !important; }
+html[data-airman-comfort] .airman-expand-figure {
+  display: block !important;
+  margin: 6px auto !important;
+  padding: 6px 12px !important;
+  font: 14px/1.4 system-ui, sans-serif !important;
+  cursor: pointer;
+}
+html[data-airman-comfort] img.examFigure { cursor: zoom-in; }
+
+:root[data-airman-comfort="sand"] {
+  color-scheme: light;
+  --at-page: #d6cbb7;
+  --at-panel: #e2d8c5;
+  --at-control: #c7baa3;
+  --at-hover: #c9bca6;
+  --at-ink: #352f29;
+  --at-muted: #514b42;
+  --at-line: #847663;
+  --at-link: #284d58;
+  --at-good: #59452d;
+  --at-good-bg: #d2c3aa;
+  --at-bad: #773a36;
+  --at-bad-bg: #ddc0b4;
+  --at-warn-bg: #dac99d;
+}
+
+:root[data-airman-comfort="slate"] {
+  color-scheme: light;
+  --at-page: #bfc8c9;
+  --at-panel: #d0d8d7;
+  --at-control: #adbdbf;
+  --at-hover: #aabcc3;
+  --at-ink: #29343a;
+  --at-muted: #3f5056;
+  --at-line: #667a7f;
+  --at-link: #234e64;
+  --at-good: #59452d;
+  --at-good-bg: #d2c3aa;
+  --at-bad: #713a3c;
+  --at-bad-bg: #d6c3c5;
+  --at-warn-bg: #d7d0af;
+}
+
+:root[data-airman-comfort="dusk"] {
+  color-scheme: dark;
+  --at-page: #191b1e;
+  --at-panel: #23262a;
+  --at-control: #30343a;
+  --at-hover: #383e49;
+  --at-ink: #c6bfb3;
+  --at-muted: #b1aa9e;
+  --at-line: #85817a;
+  --at-link: #b2ced8;
+  --at-good: #c6bfb3;
+  --at-good-bg: #403a31;
+  --at-bad: #edb9ab;
+  --at-bad-bg: #503a3b;
+  --at-warn-bg: #4d4537;
+}
+
+html[data-airman-comfort],
+html[data-airman-comfort] body {
+  background-color: var(--at-page) !important;
+  color: var(--at-ink) !important;
+  accent-color: var(--at-link);
+}
+
+html[data-airman-comfort] :where(
+  .dataTableCell_outer, .dataTableCell_inner, .dataTableCell_entry,
+  [class*="Question_outer"], [class*="Explanation_outer"], .hint_outer,
+  .proposedHint_outer, .questionTextHistory, .questionTextProposed,
+  .questionTextProposedHistory, .questionTextNotActive, .mainMenuDescription,
+  .viewInfotext, .viewNoBackground, .well, .modal-content, .dropdown-menu,
+  .unselectedAnswer, :where(table, td, th, tr)[bgcolor]
+) {
+  background-color: var(--at-panel) !important;
+  border-color: var(--at-line) !important;
+  color: var(--at-ink) !important;
+}
+
+html[data-airman-comfort] :where(
+  .buttonBar, .buttonBarUserRank, .buttonBarSessionScore, .menuBar, .mainMenuButtonBar,
+  button, select, textarea, input:not([type="radio"], [type="checkbox"], [type="image"], [type="hidden"])
+) {
+  background: var(--at-control) !important;
+  border-color: var(--at-line) !important;
+  color: var(--at-ink) !important;
+}
+
+html[data-airman-comfort] :where(.userHighlightButton, .userHighlightMenuButton) {
+  border-color: var(--at-link) !important;
+  color: var(--at-link) !important;
+}
+
+html[data-airman-comfort] :where(a:any-link, .htoBlue) { color: var(--at-link) !important; }
+html[data-airman-comfort] :where(.htoRed, .red, .boldRedText, .incorrectAnswer) { color: var(--at-bad) !important; }
+html[data-airman-comfort] .correctAnswer { color: var(--at-good) !important; }
+html[data-airman-comfort] :where(
+  .darkDarkGreen, .htoGreen, .Heading_3, .colorDarkGreen,
+  .questionPoolQuestionLearned, .viewCorrectAnswerText, .viewCorrectExplanationText,
+  .editCorrectAnswerText, .matchTextExact, .matchTextInsert, .missionStatement,
+  .shopping_navigation_bar_future, .viewCoursesTimePeriodHeaderFuture,
+  tr.InfoTableHeaderRow, ul.green, a.green_link:any-link, a:hover,
+  [color="green" i], [color="#006600" i], [color="#007700" i],
+  [color="#003300" i], [color="#004400" i], [color="#002200" i],
+  [color="#006000" i], [color="#008000" i],
+  [style*="color:#006600" i], [style*="color: #006600" i],
+  [style*="color:green" i], [style*="color: green" i],
+  [style*="color:#007700" i], [style*="color: #007700" i],
+  [style*="color:rgb(0, 102, 0)" i], [style*="color: rgb(0, 102, 0)" i]
+) {
+  color: var(--at-good) !important;
+}
+
+html[data-airman-comfort] :where(.scoreBarLearned, .examBarCorrect, .screenCountBarStudy) {
+  color: var(--at-good) !important;
+  background-color: var(--at-good-bg) !important;
+  border-color: var(--at-good) !important;
+}
+
+html[data-airman-comfort] :is(.scoreBarLearned, .examBarCorrect) {
+  color: #25291a !important;
+  background-color: #8bcf63 !important;
+  border-color: #8bcf63 !important;
+}
+
+html[data-airman-comfort] .examBarIncorrect {
+  color: #2c1d1a !important;
+  background-color: #d77c70 !important;
+  border-color: #d77c70 !important;
+}
+
+html[data-airman-comfort] .examBarUnanswered {
+  color: var(--at-ink) !important;
+  background-color: var(--at-control) !important;
+  border-color: var(--at-line) !important;
+}
+
+html[data-airman-comfort] :where(.topicScoreBar, .topicScoreBar font, .copyrightText, .viewQuestionId, .viewQuestionNumber) {
+  color: var(--at-muted) !important;
+}
+
+html[data-airman-comfort] .dimStuff {
+  color: var(--at-muted) !important;
+}
+
+html[data-airman-comfort] :where(.selectedAnswer, .viewReview),
+html[data-airman-comfort] .selectedAnswer .unselectedAnswer {
+  background-color: var(--at-hover) !important;
+}
+
+html[data-airman-comfort] :where(
+  .finishedCorrectAnswer, .finishedCorrectQuestion_inner, .finishedCorrectExplanation_inner,
+  .unfinishedCorrectExplanation_inner, .unfinishedCorrectExplanation, .finishedCorrectExplanation,
+  .unfinishedCorrectExamExplanation, .finishedCorrectExamExplanation, .practiceExamAnswerCorrect,
+  .questionPoolAnswerCorrect, .viewLearned
+) {
+  color: var(--at-good) !important;
+}
+
+html[data-airman-comfort] :where(
+  .finishedIncorrectQuestion_inner, .finishedIncorrectExplanation_inner, .unfinishedIncorrectExplanation_inner,
+  .unfinishedIncorrectExplanation, .unfinishedIncorrectExamExplanation, .finishedIncorrectExamExplanation,
+  .practiceExamAnswerIncorrect, .viewWeak
+) {
+  color: var(--at-bad) !important;
+}
+
+html[data-airman-comfort] :where(.finishedCorrectAnswer, [class*="CorrectExplanation_outer"], .viewLearned) {
+  background-color: var(--at-good-bg) !important;
+  border-color: var(--at-good) !important;
+}
+
+html[data-airman-comfort] :where([class*="IncorrectExplanation_outer"], .viewWeak) {
+  background-color: var(--at-bad-bg) !important;
+  border-color: var(--at-bad) !important;
+}
+
+html[data-airman-comfort] :where([class*="CorrectQuestion_outer"]) {
+  border-color: var(--at-good) !important;
+}
+
+html[data-airman-comfort] :where([class*="IncorrectQuestion_outer"]) {
+  border-color: var(--at-bad) !important;
+}
+
+html[data-airman-comfort] :where(.finishedIncorrectAnswer, .finishedIncorrectExplanation) {
+  color: var(--at-muted) !important;
+  background-color: var(--at-panel) !important;
+}
+
+html[data-airman-comfort] :where(.viewUnseen, .questionTextNotActive) {
+  background-color: var(--at-warn-bg) !important;
+}
+
+html[data-airman-comfort] :where(.unfinishedUnansweredQuestion_inner, .hint_inner, .proposedHint_inner) {
+  color: var(--at-ink) !important;
+}
+
+html[data-airman-comfort] :where(
+  .finishedCorrectAnswer, .finishedCorrectExplanation, .unfinishedCorrectExplanation,
+  .finishedCorrectExamExplanation, .unfinishedCorrectExamExplanation,
+  [class*="CorrectExplanation_outer"], .finishedCorrectExplanation_inner,
+  .unfinishedCorrectExplanation_inner
+) {
+  color: #25291a !important;
+  background-color: #8bcf63 !important;
+  border-color: #8bcf63 !important;
+}
+
+html[data-airman-comfort] :where([class*="CorrectQuestion_outer"]) {
+  border-color: #8bcf63 !important;
+}
+
+html[data-airman-comfort] .questionAnswerFont {
+  font-size: calc(133% * var(--airman-text-scale, 1)) !important;
+  line-height: 1.45 !important;
+}
+
+html[data-airman-comfort] .questionAnswerFont td {
+  line-height: 1.45 !important;
+}
+
+html[data-airman-comfort] :where(img, input[type="image"], video) {
+  filter: brightness(var(--airman-figure-light, 1)) !important;
+}
+
+html[data-airman-comfort] :focus-visible {
+  outline: 2px solid var(--at-link) !important;
+  outline-offset: 2px;
+}
+
+html[data-airman-motion],
+html[data-airman-motion] *,
+html[data-airman-motion] *::before,
+html[data-airman-motion] *::after {
+  animation-duration: 1ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
